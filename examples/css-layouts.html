@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Layout Examples - Web Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+        }
+
+        .example-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .example-title {
+            font-size: 1.3rem;
+            color: #34495e;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .example-description {
+            background: #e8f4f8;
+            padding: 1rem;
+            border-left: 4px solid #3498db;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        code {
+            background: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+
+        /* Example 1: Flexbox Centering */
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+        }
+
+        .flex-box {
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Example 2: Grid Centering */
+        .grid-center {
+            display: grid;
+            place-items: center;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+        }
+
+        .grid-box {
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Example 3: Flexbox Row Layout */
+        .flex-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flex-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Example 4: Grid Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Example 5: Margin Auto Centering */
+        .margin-auto-container {
+            background: #ecf0f1;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .margin-auto-box {
+            width: 300px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Example 6: Absolute Positioning Centering */
+        .absolute-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: #2c3e50;
+            padding: 2rem 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+        }
+
+        /* Example 7: Flexbox Column Layout */
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .flex-column-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        /* Example 8: Complex Grid Layout */
+        .complex-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: 1rem;
+        }
+
+        .complex-grid-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .complex-grid-item:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        .complex-grid-item:nth-child(2) {
+            grid-column: 3;
+            grid-row: 1 / 3;
+        }
+
+        .complex-grid-item:nth-child(3) {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+        }
+
+        .complex-grid-item:nth-child(4) {
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+        }
+
+        .complex-grid-item:nth-child(5) {
+            grid-column: 2 / 4;
+            grid-row: 3;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 1rem;
+        }
+
+        .code-block .keyword {
+            color: #c678dd;
+        }
+
+        .code-block .property {
+            color: #e06c75;
+        }
+
+        .code-block .value {
+            color: #98c379;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .complex-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .complex-grid-item {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>CSS Layout Examples</h1>
+        <p>Modern techniques for centering and laying out content</p>
+    </header>
+
+    <!-- Flexbox Centering -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Flexbox Layouts</h2>
+            <p>Flexible box layout for one-dimensional layouts</p>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">1. Flexbox: Horizontal & Vertical Centering</h3>
+            <div class="example-description">
+                Use <code>display: flex</code> with <code>justify-content: center</code> and
+                <code>align-items: center</code> to center content both ways.
+            </div>
+            <div class="flex-center">
+                <div class="flex-box">Perfectly Centered!</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.container</span> {
+  <span class="property">display</span>: <span class="value">flex</span>;
+  <span class="property">justify-content</span>: <span class="value">center</span>;
+  <span class="property">align-items</span>: <span class="value">center</span>;
+  <span class="property">height</span>: <span class="value">300px</span>;
+}
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">2. Flexbox: Responsive Row Layout</h3>
+            <div class="example-description">
+                Create a flexible row layout with equal-width items using <code>flex: 1</code> and <code>gap</code>.
+            </div>
+            <div class="flex-row">
+                <div class="flex-item">Item 1</div>
+                <div class="flex-item">Item 2</div>
+                <div class="flex-item">Item 3</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.flex-row</span> {
+  <span class="property">display</span>: <span class="value">flex</span>;
+  <span class="property">gap</span>: <span class="value">1rem</span>;
+  <span class="property">flex-wrap</span>: <span class="value">wrap</span>;
+}
+
+<span class="keyword">.flex-item</span> {
+  <span class="property">flex</span>: <span class="value">1</span>;
+  <span class="property">min-width</span>: <span class="value">200px</span>;
+}
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">3. Flexbox: Column Layout</h3>
+            <div class="example-description">
+                Stack items vertically using <code>flex-direction: column</code>.
+            </div>
+            <div class="flex-column">
+                <div class="flex-column-item">First Item</div>
+                <div class="flex-column-item">Second Item</div>
+                <div class="flex-column-item">Third Item</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.flex-column</span> {
+  <span class="property">display</span>: <span class="value">flex</span>;
+  <span class="property">flex-direction</span>: <span class="value">column</span>;
+  <span class="property">gap</span>: <span class="value">1rem</span>;
+}
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid Layouts -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Grid Layouts</h2>
+            <p>Two-dimensional layouts with precise control</p>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">4. Grid: Centering with place-items</h3>
+            <div class="example-description">
+                The simplest way to center with Grid: <code>place-items: center</code> centers both horizontally and vertically.
+            </div>
+            <div class="grid-center">
+                <div class="grid-box">Centered with Grid!</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.grid-center</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">place-items</span>: <span class="value">center</span>;
+  <span class="property">height</span>: <span class="value">300px</span>;
+}
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">5. Grid: Responsive Auto-fit Layout</h3>
+            <div class="example-description">
+                Create a responsive grid that automatically fits items using <code>auto-fit</code> and <code>minmax()</code>.
+            </div>
+            <div class="grid-layout">
+                <div class="grid-item">Card 1</div>
+                <div class="grid-item">Card 2</div>
+                <div class="grid-item">Card 3</div>
+                <div class="grid-item">Card 4</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.grid-layout</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">repeat(auto-fit, minmax(250px, 1fr))</span>;
+  <span class="property">gap</span>: <span class="value">1.5rem</span>;
+}
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">6. Grid: Complex Layout with Grid Areas</h3>
+            <div class="example-description">
+                Create complex layouts by spanning grid items across multiple rows and columns.
+            </div>
+            <div class="complex-grid">
+                <div class="complex-grid-item">Header (2 cols)</div>
+                <div class="complex-grid-item">Sidebar (2 rows)</div>
+                <div class="complex-grid-item">Aside (2 rows)</div>
+                <div class="complex-grid-item">Content</div>
+                <div class="complex-grid-item">Footer (2 cols)</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.complex-grid</span> {
+  <span class="property">display</span>: <span class="value">grid</span>;
+  <span class="property">grid-template-columns</span>: <span class="value">repeat(3, 1fr)</span>;
+  <span class="property">grid-template-rows</span>: <span class="value">repeat(3, 100px)</span>;
+  <span class="property">gap</span>: <span class="value">1rem</span>;
+}
+
+<span class="keyword">.item-1</span> { <span class="property">grid-column</span>: <span class="value">1 / 3</span>; }
+<span class="keyword">.item-2</span> { <span class="property">grid-row</span>: <span class="value">1 / 3</span>; }
+            </div>
+        </div>
+    </section>
+
+    <!-- Traditional Methods -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Traditional Centering Methods</h2>
+            <p>Classic techniques that still work great</p>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">7. Margin Auto: Horizontal Centering</h3>
+            <div class="example-description">
+                Center block elements horizontally with <code>margin: 0 auto</code>. Element must have a defined width.
+            </div>
+            <div class="margin-auto-container">
+                <div class="margin-auto-box">Centered Horizontally</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.box</span> {
+  <span class="property">width</span>: <span class="value">300px</span>;
+  <span class="property">margin</span>: <span class="value">0 auto</span>;
+}
+            </div>
+        </div>
+
+        <div class="example-container">
+            <h3 class="example-title">8. Absolute Positioning: Full Centering</h3>
+            <div class="example-description">
+                Center with absolute positioning using <code>transform: translate(-50%, -50%)</code>.
+            </div>
+            <div class="absolute-container">
+                <div class="absolute-box">Absolutely Centered!</div>
+            </div>
+            <div class="code-block">
+<span class="keyword">.container</span> {
+  <span class="property">position</span>: <span class="value">relative</span>;
+}
+
+<span class="keyword">.box</span> {
+  <span class="property">position</span>: <span class="value">absolute</span>;
+  <span class="property">top</span>: <span class="value">50%</span>;
+  <span class="property">left</span>: <span class="value">50%</span>;
+  <span class="property">transform</span>: <span class="value">translate(-50%, -50%)</span>;
+}
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #2c3e50; color: white; text-align: center; padding: 2rem; margin-top: 3rem;">
+        <p>&copy; 2025 Web Development Workshop | CSS Layout Examples</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            Open DevTools to inspect these layouts and experiment!
+        </p>
+    </footer>
+</body>
+</html>

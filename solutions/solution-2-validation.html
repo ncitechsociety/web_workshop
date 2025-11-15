@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution 2: Form Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.invalid,
+        textarea.invalid {
+            border-color: #e74c3c;
+            background-color: #fff5f5;
+        }
+
+        input.valid,
+        textarea.valid {
+            border-color: #27ae60;
+            background-color: #f0fff4;
+        }
+
+        .error {
+            display: block;
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            min-height: 1.25rem;
+            font-weight: 500;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Form</h1>
+        <p class="subtitle">All fields are validated in real-time</p>
+
+        <div id="success-message" class="success-message">
+            ✓ Message sent successfully!
+        </div>
+
+        <form id="contact-form" novalidate>
+            <div class="form-group">
+                <label for="name">
+                    Full Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    aria-required="true"
+                    aria-describedby="name-error"
+                >
+                <span class="error" id="name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email Address <span class="required">*</span>
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="email-error"
+                >
+                <span class="error" id="email-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number (Optional)
+                </label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="(123) 456-7890"
+                    aria-describedby="phone-error"
+                >
+                <span class="error" id="phone-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    Message <span class="required">*</span>
+                </label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    aria-required="true"
+                    aria-describedby="message-error"
+                ></textarea>
+                <span class="error" id="message-error" role="alert"></span>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <script>
+        // SOLUTION: Complete Form Validation Implementation
+
+        // Step 1: Get form and input elements
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const messageInput = document.getElementById('message');
+        const successMessage = document.getElementById('success-message');
+
+        // Step 2: Validation functions
+        function validateName(name) {
+            const trimmedName = name.trim();
+
+            if (trimmedName.length < 2) {
+                return 'Name must be at least 2 characters long';
+            }
+
+            if (trimmedName.length > 50) {
+                return 'Name must be less than 50 characters';
+            }
+
+            if (!/^[a-zA-Z\s]+$/.test(trimmedName)) {
+                return 'Name can only contain letters and spaces';
+            }
+
+            return '';
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!email.trim()) {
+                return 'Email address is required';
+            }
+
+            if (!emailRegex.test(email)) {
+                return 'Please enter a valid email address';
+            }
+
+            return '';
+        }
+
+        function validatePhone(phone) {
+            // Phone is optional, so empty is valid
+            if (!phone.trim()) {
+                return '';
+            }
+
+            // Remove all non-digit characters for validation
+            const digitsOnly = phone.replace(/\D/g, '');
+
+            // US phone number should have 10 digits
+            if (digitsOnly.length !== 10) {
+                return 'Phone number must be 10 digits';
+            }
+
+            return '';
+        }
+
+        function validateMessage(message) {
+            const trimmedMessage = message.trim();
+
+            if (trimmedMessage.length < 10) {
+                return 'Message must be at least 10 characters long';
+            }
+
+            if (trimmedMessage.length > 500) {
+                return 'Message must be less than 500 characters';
+            }
+
+            return '';
+        }
+
+        // Step 3: Helper functions for showing/clearing errors
+        function showError(input, message) {
+            const errorElement = document.getElementById(`${input.id}-error`);
+            errorElement.textContent = message;
+            input.classList.add('invalid');
+            input.classList.remove('valid');
+            input.setAttribute('aria-invalid', 'true');
+        }
+
+        function clearError(input) {
+            const errorElement = document.getElementById(`${input.id}-error`);
+            errorElement.textContent = '';
+            input.classList.remove('invalid');
+            input.classList.add('valid');
+            input.setAttribute('aria-invalid', 'false');
+        }
+
+        function resetValidation(input) {
+            const errorElement = document.getElementById(`${input.id}-error`);
+            errorElement.textContent = '';
+            input.classList.remove('invalid', 'valid');
+            input.removeAttribute('aria-invalid');
+        }
+
+        // Step 4: Real-time validation on blur
+        nameInput.addEventListener('blur', () => {
+            if (nameInput.value.trim() === '') return;
+
+            const error = validateName(nameInput.value);
+            if (error) {
+                showError(nameInput, error);
+            } else {
+                clearError(nameInput);
+            }
+        });
+
+        // Also validate as user types if field was previously invalid
+        nameInput.addEventListener('input', () => {
+            if (nameInput.classList.contains('invalid')) {
+                const error = validateName(nameInput.value);
+                if (!error) {
+                    clearError(nameInput);
+                } else {
+                    showError(nameInput, error);
+                }
+            }
+        });
+
+        emailInput.addEventListener('blur', () => {
+            if (emailInput.value.trim() === '') return;
+
+            const error = validateEmail(emailInput.value);
+            if (error) {
+                showError(emailInput, error);
+            } else {
+                clearError(emailInput);
+            }
+        });
+
+        emailInput.addEventListener('input', () => {
+            if (emailInput.classList.contains('invalid')) {
+                const error = validateEmail(emailInput.value);
+                if (!error) {
+                    clearError(emailInput);
+                } else {
+                    showError(emailInput, error);
+                }
+            }
+        });
+
+        phoneInput.addEventListener('blur', () => {
+            if (phoneInput.value.trim() === '') {
+                resetValidation(phoneInput);
+                return;
+            }
+
+            const error = validatePhone(phoneInput.value);
+            if (error) {
+                showError(phoneInput, error);
+            } else {
+                clearError(phoneInput);
+            }
+        });
+
+        phoneInput.addEventListener('input', () => {
+            if (phoneInput.classList.contains('invalid')) {
+                const error = validatePhone(phoneInput.value);
+                if (!error) {
+                    clearError(phoneInput);
+                } else {
+                    showError(phoneInput, error);
+                }
+            }
+        });
+
+        messageInput.addEventListener('blur', () => {
+            if (messageInput.value.trim() === '') return;
+
+            const error = validateMessage(messageInput.value);
+            if (error) {
+                showError(messageInput, error);
+            } else {
+                clearError(messageInput);
+            }
+        });
+
+        messageInput.addEventListener('input', () => {
+            if (messageInput.classList.contains('invalid')) {
+                const error = validateMessage(messageInput.value);
+                if (!error) {
+                    clearError(messageInput);
+                } else {
+                    showError(messageInput, error);
+                }
+            }
+        });
+
+        // Step 5: Form submission handler
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Hide success message
+            successMessage.classList.remove('show');
+
+            let isValid = true;
+
+            // Validate all fields
+            const nameError = validateName(nameInput.value);
+            if (nameError) {
+                showError(nameInput, nameError);
+                isValid = false;
+            } else {
+                clearError(nameInput);
+            }
+
+            const emailError = validateEmail(emailInput.value);
+            if (emailError) {
+                showError(emailInput, emailError);
+                isValid = false;
+            } else {
+                clearError(emailInput);
+            }
+
+            const phoneError = validatePhone(phoneInput.value);
+            if (phoneError) {
+                showError(phoneInput, phoneError);
+                isValid = false;
+            } else if (phoneInput.value.trim()) {
+                clearError(phoneInput);
+            }
+
+            const messageError = validateMessage(messageInput.value);
+            if (messageError) {
+                showError(messageInput, messageError);
+                isValid = false;
+            } else {
+                clearError(messageInput);
+            }
+
+            // If all validations pass, submit the form
+            if (isValid) {
+                console.log('Form is valid! Submitting...');
+                console.log({
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    phone: phoneInput.value || 'Not provided',
+                    message: messageInput.value
+                });
+
+                // Show success message
+                successMessage.classList.add('show');
+
+                // Reset form
+                form.reset();
+
+                // Clear all validation states
+                [nameInput, emailInput, phoneInput, messageInput].forEach(input => {
+                    resetValidation(input);
+                });
+
+                // Scroll to top to show success message
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // Focus on first invalid field
+                const firstInvalid = form.querySelector('.invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!--
+SOLUTION EXPLANATION:
+
+Key Implementation Points:
+
+1. VALIDATION FUNCTIONS:
+   - validateName: Checks length (2-50 chars), only letters and spaces
+   - validateEmail: Uses regex to validate email format
+   - validatePhone: Optional field, validates 10-digit format if provided
+   - validateMessage: Checks length (10-500 chars)
+
+2. ERROR DISPLAY:
+   - showError: Sets error text, adds invalid class, updates ARIA
+   - clearError: Clears error, adds valid class, updates ARIA
+   - resetValidation: Removes all validation states
+
+3. REAL-TIME VALIDATION:
+   - blur event: Validates when user leaves a field
+   - input event: Re-validates if field was previously invalid
+   - Provides immediate feedback as user types corrections
+
+4. FORM SUBMISSION:
+   - Prevents default submission
+   - Validates all fields
+   - Shows errors or success message
+   - Focuses first invalid field for accessibility
+   - Resets form after successful submission
+
+5. ACCESSIBILITY:
+   - aria-invalid attribute updates
+   - role="alert" on error messages
+   - Focus management
+   - Keyboard navigation support
+
+Best Practices Demonstrated:
+- Progressive enhancement (works without JS, better with JS)
+- Clear, specific error messages
+- Visual and programmatic feedback
+- Accessibility compliance
+- User-friendly validation timing
+-->

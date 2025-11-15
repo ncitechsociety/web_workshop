@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution 1: Semantic HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: #2c3e50;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        article h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #34495e;
+        }
+
+        time {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        aside {
+            background: #ecf0f1;
+            padding: 1rem;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        aside h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        aside ul {
+            list-style: none;
+        }
+
+        aside li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+        aside li:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Semantic header element -->
+    <header>
+        <h1>My Blog</h1>
+        <!-- Semantic nav element with ARIA label -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Semantic main element -->
+    <main id="main-content">
+        <!-- Article represents self-contained content -->
+        <article>
+            <h1>Welcome to My Blog</h1>
+
+            <!-- Section for grouping related content -->
+            <section aria-labelledby="latest-posts-heading">
+                <h2 id="latest-posts-heading">Latest Posts</h2>
+                <p>Check out my latest articles about web development and design.</p>
+            </section>
+
+            <!-- Each blog post is also an article (self-contained) -->
+            <article>
+                <h2>Understanding CSS Grid</h2>
+                <p>
+                    CSS Grid is a powerful layout system that allows you to create
+                    two-dimensional layouts with ease. In this article, we'll explore
+                    the basics of Grid and how to use it effectively.
+                </p>
+                <footer>
+                    <time datetime="2025-01-15">Published on January 15, 2025</time>
+                </footer>
+            </article>
+
+            <article>
+                <h2>JavaScript ES6 Features</h2>
+                <p>
+                    ES6 introduced many powerful features to JavaScript. Let's dive
+                    into arrow functions, destructuring, and template literals.
+                </p>
+                <footer>
+                    <time datetime="2025-01-10">Published on January 10, 2025</time>
+                </footer>
+            </article>
+        </article>
+
+        <!-- Aside for tangentially related content -->
+        <aside aria-labelledby="sidebar-heading">
+            <section>
+                <h2 id="sidebar-heading">About Me</h2>
+                <p>
+                    I'm a web developer passionate about creating accessible
+                    and user-friendly websites.
+                </p>
+            </section>
+
+            <section>
+                <h2>Categories</h2>
+                <nav aria-label="Blog categories">
+                    <ul>
+                        <li><a href="#webdev">Web Development</a></li>
+                        <li><a href="#javascript">JavaScript</a></li>
+                        <li><a href="#css">CSS</a></li>
+                        <li><a href="#a11y">Accessibility</a></li>
+                    </ul>
+                </nav>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Semantic footer element -->
+    <footer>
+        <p>&copy; 2025 My Blog. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!--
+SOLUTION EXPLANATION:
+
+Key Changes Made:
+1. Added skip link for keyboard users to jump to main content
+2. Replaced <div class="header"> with semantic <header> element
+3. Replaced <div class="nav"> with semantic <nav> element
+4. Added aria-label to navigation elements for screen readers
+5. Replaced <div class="main"> with semantic <main> element
+6. Used <article> elements for self-contained content (blog posts)
+7. Used <section> elements for thematic groupings
+8. Replaced <div class="sidebar"> with semantic <aside> element
+9. Replaced <div class="footer"> with semantic <footer> element
+10. Used proper heading hierarchy (h1 -> h2, no skipped levels)
+11. Added <time> element with datetime attribute for dates
+12. Added id attributes and aria-labelledby for better accessibility
+13. Made the categories list a <nav> element since it's navigation
+
+Why This Matters:
+- Screen readers can now understand the page structure
+- Users can navigate by landmark regions (header, nav, main, aside, footer)
+- Search engines better understand content hierarchy
+- Code is more maintainable and self-documenting
+- Better keyboard navigation support
+- Improved SEO and accessibility compliance
+-->

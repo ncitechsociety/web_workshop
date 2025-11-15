@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3: CSS Layout Challenges</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .challenge {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .challenge-title {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .instructions {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .instructions ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Challenge 1: Center this box using Flexbox */
+        .challenge-1-container {
+            /* TODO: Add your CSS here to center the box */
+            /* Use Flexbox to center both horizontally and vertically */
+            /* Give this container a height of 300px */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+        }
+
+        .challenge-1-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Challenge 2: Create a 3-column responsive layout using Flexbox */
+        .challenge-2-container {
+            /* TODO: Add your CSS here */
+            /* Create a row layout with equal-width columns */
+            /* Add gap between items */
+            /* Make it wrap on smaller screens */
+        }
+
+        .challenge-2-item {
+            /* TODO: Add your CSS here */
+            /* Make items flexible and equal width */
+            /* Set minimum width for responsiveness */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Challenge 3: Center this box using Grid */
+        .challenge-3-container {
+            /* TODO: Add your CSS here to center the box */
+            /* Use Grid's place-items property */
+            /* Give this container a height of 300px */
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+        }
+
+        .challenge-3-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Challenge 4: Create a responsive grid layout */
+        .challenge-4-container {
+            /* TODO: Add your CSS here */
+            /* Use Grid with auto-fit and minmax */
+            /* Create responsive columns that are at least 200px wide */
+            /* Add gap between grid items */
+        }
+
+        .challenge-4-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            min-height: 150px;
+            /* TODO: Add display flex to center content inside each item */
+        }
+
+        /* Challenge 5: Create a card layout with header, content, and footer */
+        .challenge-5-card {
+            /* TODO: Add your CSS here */
+            /* Use Flexbox with column direction */
+            /* Make the card 400px tall */
+            /* Ensure the footer stays at the bottom */
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .card-content {
+            /* TODO: Make this grow to fill available space */
+            padding: 1.5rem;
+        }
+
+        .card-footer {
+            background: #ecf0f1;
+            padding: 1rem 1.5rem;
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* Challenge 6: Create a complex grid layout */
+        .challenge-6-container {
+            /* TODO: Add your CSS here */
+            /* Create a grid with 4 columns and 3 rows */
+            /* Each row should be 100px tall */
+            /* Add gap between items */
+        }
+
+        .challenge-6-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            /* TODO: Add display flex to center text */
+            font-weight: 600;
+        }
+
+        /* TODO: Make item 1 span 2 columns */
+        .challenge-6-item:nth-child(1) {
+            /* grid-column: ? */
+        }
+
+        /* TODO: Make item 2 span 2 rows */
+        .challenge-6-item:nth-child(2) {
+            /* grid-row: ? */
+        }
+
+        /* TODO: Make item 5 span 2 columns */
+        .challenge-6-item:nth-child(5) {
+            /* grid-column: ? */
+        }
+
+        @media (max-width: 768px) {
+            .challenge-6-container {
+                /* Make it single column on mobile */
+                grid-template-columns: 1fr;
+            }
+
+            .challenge-6-item {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>CSS Layout Challenges</h1>
+        <p>Complete these challenges using Flexbox and Grid</p>
+    </div>
+
+    <!-- Challenge 1 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 1: Flexbox Centering</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Center the box both horizontally and vertically using Flexbox</li>
+                <li>The container should be 300px tall</li>
+                <li>Use <code>display: flex</code>, <code>justify-content</code>, and <code>align-items</code></li>
+            </ul>
+        </div>
+        <div class="challenge-1-container">
+            <div class="challenge-1-box">I should be centered!</div>
+        </div>
+    </div>
+
+    <!-- Challenge 2 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 2: Responsive Flexbox Row</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Create a 3-column layout using Flexbox</li>
+                <li>Items should be equal width and have gaps between them</li>
+                <li>Make it wrap on smaller screens (use <code>flex-wrap</code>)</li>
+                <li>Each item should have a minimum width of 200px</li>
+            </ul>
+        </div>
+        <div class="challenge-2-container">
+            <div class="challenge-2-item">Column 1</div>
+            <div class="challenge-2-item">Column 2</div>
+            <div class="challenge-2-item">Column 3</div>
+        </div>
+    </div>
+
+    <!-- Challenge 3 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 3: Grid Centering</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Center the box using CSS Grid</li>
+                <li>Use the <code>place-items: center</code> property</li>
+                <li>Container should be 300px tall</li>
+            </ul>
+        </div>
+        <div class="challenge-3-container">
+            <div class="challenge-3-box">Centered with Grid!</div>
+        </div>
+    </div>
+
+    <!-- Challenge 4 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 4: Responsive Grid Layout</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Create a responsive grid that automatically adjusts columns</li>
+                <li>Use <code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))</code></li>
+                <li>Add a 1rem gap between items</li>
+                <li>Center content inside each grid item using Flexbox</li>
+            </ul>
+        </div>
+        <div class="challenge-4-container">
+            <div class="challenge-4-item">Item 1</div>
+            <div class="challenge-4-item">Item 2</div>
+            <div class="challenge-4-item">Item 3</div>
+            <div class="challenge-4-item">Item 4</div>
+        </div>
+    </div>
+
+    <!-- Challenge 5 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 5: Sticky Footer Card</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Create a card with header, content, and footer</li>
+                <li>Use Flexbox with <code>flex-direction: column</code></li>
+                <li>Make the content area grow to fill space (<code>flex: 1</code>)</li>
+                <li>Footer should stick to the bottom of the card</li>
+            </ul>
+        </div>
+        <div class="challenge-5-card">
+            <div class="card-header">
+                <h3>Card Title</h3>
+            </div>
+            <div class="card-content">
+                <p>This is the main content area. It should grow to fill the available space, pushing the footer to the bottom of the card.</p>
+            </div>
+            <div class="card-footer">
+                <button style="background: #667eea; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge 6 -->
+    <div class="challenge">
+        <h2 class="challenge-title">Challenge 6: Complex Grid Layout</h2>
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Create a grid with 4 columns and 3 rows (each row 100px tall)</li>
+                <li>Make Item 1 span 2 columns</li>
+                <li>Make Item 2 span 2 rows</li>
+                <li>Make Item 5 span 2 columns</li>
+                <li>Center text in each item using Flexbox</li>
+                <li>Add a 1rem gap between items</li>
+            </ul>
+        </div>
+        <div class="challenge-6-container">
+            <div class="challenge-6-item">Item 1 (2 cols)</div>
+            <div class="challenge-6-item">Item 2 (2 rows)</div>
+            <div class="challenge-6-item">Item 3</div>
+            <div class="challenge-6-item">Item 4</div>
+            <div class="challenge-6-item">Item 5 (2 cols)</div>
+            <div class="challenge-6-item">Item 6</div>
+        </div>
+    </div>
+
+    <div class="challenge">
+        <h2 class="challenge-title">Bonus Challenges</h2>
+        <div class="instructions">
+            <h3>Try these additional challenges:</h3>
+            <ul>
+                <li>Create a navbar that centers navigation items horizontally</li>
+                <li>Build a photo gallery grid that's responsive</li>
+                <li>Design a dashboard layout with sidebar and main content area</li>
+                <li>Create a pricing table with 3 cards side by side</li>
+                <li>Build a responsive timeline using Grid</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

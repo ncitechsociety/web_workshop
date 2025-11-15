@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Form Example - Web Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .help-text {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: #7f8c8d;
+        }
+
+        fieldset {
+            border: 2px solid #ecf0f1;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        legend {
+            font-weight: 600;
+            color: #2c3e50;
+            padding: 0 0.5rem;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 0.5rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .info-banner {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .info-banner strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Screen reader only class */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Accessible Registration Form</h1>
+        <p class="subtitle">This form demonstrates accessibility best practices</p>
+
+        <div class="info-banner" role="note">
+            <strong>Accessibility Features:</strong>
+            All form fields have proper labels, ARIA attributes, and keyboard navigation support.
+            Try navigating with Tab and reading with a screen reader!
+        </div>
+
+        <form action="/submit" method="POST" aria-label="User registration form">
+            <!-- Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <div class="form-group">
+                    <label for="username">
+                        Username <span class="required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        required
+                        aria-required="true"
+                        aria-describedby="username-help"
+                        autocomplete="username"
+                    >
+                    <span id="username-help" class="help-text">
+                        Must be 3-20 characters, letters and numbers only
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        Email Address <span class="required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        aria-required="true"
+                        aria-describedby="email-help"
+                        autocomplete="email"
+                    >
+                    <span id="email-help" class="help-text">
+                        We'll never share your email with anyone else
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        aria-describedby="phone-help"
+                        autocomplete="tel"
+                        placeholder="(123) 456-7890"
+                    >
+                    <span id="phone-help" class="help-text">
+                        Optional - for account recovery
+                    </span>
+                </div>
+            </fieldset>
+
+            <!-- Password Section -->
+            <fieldset>
+                <legend>Password</legend>
+
+                <div class="form-group">
+                    <label for="password">
+                        Password <span class="required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        aria-required="true"
+                        aria-describedby="password-help"
+                        autocomplete="new-password"
+                    >
+                    <span id="password-help" class="help-text">
+                        Minimum 8 characters, include uppercase, lowercase, and numbers
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">
+                        Confirm Password <span class="required" aria-label="required">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        required
+                        aria-required="true"
+                        autocomplete="new-password"
+                    >
+                </div>
+            </fieldset>
+
+            <!-- Preferences -->
+            <fieldset>
+                <legend>Notification Preferences</legend>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="email-notifications"
+                            name="notifications"
+                            value="email"
+                        >
+                        <span>Email notifications</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="sms-notifications"
+                            name="notifications"
+                            value="sms"
+                        >
+                        <span>SMS notifications</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="newsletter"
+                            name="notifications"
+                            value="newsletter"
+                        >
+                        <span>Weekly newsletter</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Account Type -->
+            <fieldset>
+                <legend>
+                    Account Type <span class="required" aria-label="required">*</span>
+                </legend>
+
+                <div class="radio-group" role="radiogroup" aria-required="true">
+                    <label>
+                        <input
+                            type="radio"
+                            id="personal"
+                            name="account-type"
+                            value="personal"
+                            required
+                            checked
+                        >
+                        <span>Personal Account</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            id="business"
+                            name="account-type"
+                            value="business"
+                        >
+                        <span>Business Account</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            id="education"
+                            name="account-type"
+                            value="education"
+                        >
+                        <span>Educational Account</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group">
+                <label>
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                        aria-required="true"
+                        aria-describedby="terms-help"
+                    >
+                    <span>
+                        I agree to the <a href="/terms" target="_blank">Terms and Conditions</a>
+                        <span class="required" aria-label="required">*</span>
+                    </span>
+                </label>
+                <span id="terms-help" class="help-text">
+                    Required to create an account
+                </span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <!-- Additional accessibility info -->
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #ecf0f1;">
+            <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: #2c3e50;">
+                Accessibility Features Used:
+            </h2>
+            <ul style="font-size: 0.9rem; color: #7f8c8d; line-height: 1.8;">
+                <li>Proper <code>&lt;label&gt;</code> elements for all inputs</li>
+                <li>ARIA attributes (<code>aria-required</code>, <code>aria-describedby</code>)</li>
+                <li>Semantic <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> elements</li>
+                <li>Autocomplete attributes for better browser support</li>
+                <li>Clear focus indicators for keyboard navigation</li>
+                <li>Help text associated with form fields</li>
+                <li>Required field indicators with screen reader text</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simple form submission handler for demo
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Form submitted successfully! (This is just a demo)');
+        });
+    </script>
+</body>
+</html>

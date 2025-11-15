@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2: Implement Form Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .instructions {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .instructions h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .instructions ul {
+            margin-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* TODO: Add styles for .invalid and .valid classes */
+        input.invalid {
+            /* Add your styles here */
+        }
+
+        input.valid {
+            /* Add your styles here */
+        }
+
+        .error {
+            /* Add your error message styles here */
+            display: block;
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            min-height: 1.25rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Form</h1>
+        <p class="subtitle">Complete the JavaScript validation for this form</p>
+
+        <div class="instructions">
+            <h2>EXERCISE 2: Implement Form Validation</h2>
+            <ul>
+                <li>Validate the name field (minimum 2 characters, letters only)</li>
+                <li>Validate the email field (proper email format)</li>
+                <li>Validate the phone field (optional, but must be valid if provided)</li>
+                <li>Validate the message field (minimum 10 characters)</li>
+                <li>Show error messages below each field</li>
+                <li>Add visual feedback (red border for invalid, green for valid)</li>
+                <li>Implement real-time validation on blur</li>
+                <li>Prevent form submission if validation fails</li>
+                <li>Focus on the first invalid field on submission</li>
+            </ul>
+        </div>
+
+        <form id="contact-form" novalidate>
+            <div class="form-group">
+                <label for="name">
+                    Full Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    aria-required="true"
+                >
+                <span class="error" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email Address <span class="required">*</span>
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    aria-required="true"
+                >
+                <span class="error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number (Optional)
+                </label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="(123) 456-7890"
+                >
+                <span class="error" id="phone-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    Message <span class="required">*</span>
+                </label>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    aria-required="true"
+                ></textarea>
+                <span class="error" id="message-error"></span>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <script>
+        // TODO: Implement your validation logic here!
+
+        // Step 1: Get form and input elements
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const messageInput = document.getElementById('message');
+
+        // Step 2: Create validation functions
+        function validateName(name) {
+            // TODO: Implement name validation
+            // - Must be at least 2 characters
+            // - Should only contain letters and spaces
+            // Return error message string or empty string if valid
+        }
+
+        function validateEmail(email) {
+            // TODO: Implement email validation
+            // Use regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            // Return error message string or empty string if valid
+        }
+
+        function validatePhone(phone) {
+            // TODO: Implement phone validation
+            // If empty, return '' (it's optional)
+            // If not empty, validate format
+            // Return error message string or empty string if valid
+        }
+
+        function validateMessage(message) {
+            // TODO: Implement message validation
+            // Must be at least 10 characters
+            // Return error message string or empty string if valid
+        }
+
+        // Step 3: Create helper functions for showing/clearing errors
+        function showError(input, message) {
+            // TODO: Implement error display logic
+            // - Get the error element
+            // - Set the error text
+            // - Add 'invalid' class to input
+            // - Remove 'valid' class from input
+            // - Set aria-invalid attribute
+        }
+
+        function clearError(input) {
+            // TODO: Implement error clearing logic
+            // - Get the error element
+            // - Clear the error text
+            // - Remove 'invalid' class from input
+            // - Add 'valid' class to input
+            // - Set aria-invalid attribute to false
+        }
+
+        // Step 4: Add real-time validation on blur
+        // TODO: Add event listeners for 'blur' event on each input
+        // When user leaves a field, validate it and show/clear errors
+
+        // Step 5: Add form submission handler
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // TODO: Validate all fields
+            // - Set isValid flag
+            // - Validate each field
+            // - If any validation fails, set isValid to false
+            // - If isValid is true, submit the form (or show success message)
+            // - If isValid is false, focus on first invalid field
+
+            console.log('Form submitted!');
+        });
+
+        // BONUS CHALLENGES:
+        // 1. Add real-time validation as user types (use 'input' event)
+        // 2. Add a character counter for the message field
+        // 3. Disable submit button until form is valid
+        // 4. Add animation to error messages
+        // 5. Show a success message after successful submission
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 1: Convert to Semantic HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+        }
+
+        .nav {
+            background: #34495e;
+            padding: 1rem;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .sidebar {
+            background: #ecf0f1;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!--
+        EXERCISE 1: Convert to Semantic HTML
+
+        INSTRUCTIONS:
+        This page is built entirely with <div> elements. Your task is to:
+
+        1. Replace <div> elements with appropriate semantic HTML5 elements:
+           - header, nav, main, article, section, aside, footer
+
+        2. Add proper ARIA labels where needed:
+           - Add aria-label to navigation elements
+           - Add role attributes if semantic elements aren't enough
+
+        3. Ensure proper heading hierarchy (h1, h2, h3, etc.)
+
+        4. Add a skip link for keyboard navigation
+
+        5. Test with a screen reader or browser's accessibility inspector
+
+        TIPS:
+        - Use <header> for the page header
+        - Use <nav> for navigation
+        - Use <main> for the main content
+        - Use <article> for self-contained content
+        - Use <section> for thematic groupings
+        - Use <aside> for sidebar content
+        - Use <footer> for the footer
+
+        See the solution file when you're done!
+    -->
+
+    <div class="header">
+        <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">My Blog</div>
+        </div>
+        <div class="nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main">
+        <div style="margin-bottom: 2rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">Welcome to My Blog</div>
+
+            <div style="margin-bottom: 2rem;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">Latest Posts</div>
+                <p>Check out my latest articles about web development and design.</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+                    Understanding CSS Grid
+                </div>
+                <p style="margin-bottom: 0.5rem;">
+                    CSS Grid is a powerful layout system that allows you to create
+                    two-dimensional layouts with ease. In this article, we'll explore
+                    the basics of Grid and how to use it effectively.
+                </p>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">
+                    Published on January 15, 2025
+                </p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">
+                    JavaScript ES6 Features
+                </div>
+                <p style="margin-bottom: 0.5rem;">
+                    ES6 introduced many powerful features to JavaScript. Let's dive
+                    into arrow functions, destructuring, and template literals.
+                </p>
+                <p style="font-size: 0.9rem; color: #7f8c8d;">
+                    Published on January 10, 2025
+                </p>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div style="font-size: 1.3rem; margin-bottom: 1rem;">About Me</div>
+            <p style="margin-bottom: 1rem;">
+                I'm a web developer passionate about creating accessible
+                and user-friendly websites.
+            </p>
+
+            <div style="font-size: 1.3rem; margin-bottom: 1rem;">Categories</div>
+            <ul>
+                <li>Web Development</li>
+                <li>JavaScript</li>
+                <li>CSS</li>
+                <li>Accessibility</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 My Blog. All rights reserved.</p>
+    </div>
+</body>
+</html>

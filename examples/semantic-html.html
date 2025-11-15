@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Example - Web Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        nav {
+            background: #34495e;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: #2c3e50;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        article {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        article h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        section h2 {
+            color: #34495e;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        aside {
+            background: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            height: fit-content;
+            position: sticky;
+            top: 1rem;
+        }
+
+        aside h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header section with navigation -->
+    <header>
+        <h1>Semantic HTML Example</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content area -->
+    <main id="main-content">
+        <!-- Primary article content -->
+        <article>
+            <h1>Understanding Semantic HTML</h1>
+
+            <section>
+                <h2>What is Semantic HTML?</h2>
+                <p>
+                    Semantic HTML refers to HTML markup that conveys meaning about the content it contains,
+                    not just how it should look. Using semantic elements makes your code more readable,
+                    accessible, and SEO-friendly.
+                </p>
+                <div class="info-box">
+                    <strong>Key Benefit:</strong> Screen readers and search engines can better understand
+                    the structure and hierarchy of your content.
+                </div>
+            </section>
+
+            <section>
+                <h2>Common Semantic Elements</h2>
+                <p>Here are some of the most commonly used semantic HTML5 elements:</p>
+                <ul>
+                    <li><strong>&lt;header&gt;</strong> - Introductory content or navigation</li>
+                    <li><strong>&lt;nav&gt;</strong> - Navigation links</li>
+                    <li><strong>&lt;main&gt;</strong> - Main content of the document</li>
+                    <li><strong>&lt;article&gt;</strong> - Self-contained, independent content</li>
+                    <li><strong>&lt;section&gt;</strong> - Thematic grouping of content</li>
+                    <li><strong>&lt;aside&gt;</strong> - Content tangentially related to main content</li>
+                    <li><strong>&lt;footer&gt;</strong> - Footer information</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Why Use Semantic HTML?</h2>
+                <p>There are several compelling reasons to use semantic HTML:</p>
+
+                <h3>1. Accessibility</h3>
+                <p>
+                    Screen readers rely on semantic elements to help visually impaired users navigate
+                    your website. Proper semantic structure allows users to jump between sections,
+                    skip repetitive content, and understand the page hierarchy.
+                </p>
+
+                <h3>2. SEO Benefits</h3>
+                <p>
+                    Search engines use semantic HTML to better understand your content. This can
+                    improve your search rankings and help search engines present your content more
+                    effectively in search results.
+                </p>
+
+                <h3>3. Maintainability</h3>
+                <p>
+                    Code that uses semantic elements is easier to read and maintain. Other developers
+                    can quickly understand the structure and purpose of different sections.
+                </p>
+
+                <h3>4. Future-Proofing</h3>
+                <p>
+                    As web technologies evolve, semantic HTML ensures better compatibility with
+                    new browsers, devices, and assistive technologies.
+                </p>
+            </section>
+
+            <section>
+                <h2>Best Practices</h2>
+                <div class="info-box">
+                    <ul>
+                        <li>Use only one &lt;main&gt; element per page</li>
+                        <li>Use only one &lt;h1&gt; element per page</li>
+                        <li>Maintain proper heading hierarchy (don't skip levels)</li>
+                        <li>Use &lt;article&gt; for content that makes sense independently</li>
+                        <li>Use &lt;section&gt; to group related content thematically</li>
+                        <li>Always include the lang attribute on the &lt;html&gt; element</li>
+                    </ul>
+                </div>
+            </section>
+        </article>
+
+        <!-- Sidebar with related information -->
+        <aside>
+            <h3>Related Resources</h3>
+            <nav aria-label="Related resources">
+                <ul>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">MDN HTML Elements Reference</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank">WCAG Quick Reference</a></li>
+                    <li><a href="https://webaim.org/" target="_blank">WebAIM Accessibility Resources</a></li>
+                </ul>
+            </nav>
+
+            <h3 style="margin-top: 2rem;">Quick Tips</h3>
+            <p style="font-size: 0.9rem;">
+                When in doubt, ask yourself: "Does this element describe what the content IS,
+                or just how it should LOOK?" If it's the latter, consider using CSS instead.
+            </p>
+        </aside>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <p>&copy; 2025 Web Development Workshop | Built with Semantic HTML</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            This page demonstrates proper use of semantic HTML5 elements
+        </p>
+    </footer>
+</body>
+</html>
